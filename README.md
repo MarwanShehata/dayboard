@@ -5,6 +5,8 @@ and a news feed that explains why each story is where it is.
 
 Built for the CashFactories test task (option 1, "Личный календарь и новости").
 
+**Live demo:** https://dayboard-marwanshehatas-projects.vercel.app (deployed on Vercel from this repository).
+
 ![Dashboard](docs/screenshots/02-dashboard-wide.png)
 
 ## Stack
@@ -140,6 +142,9 @@ docs/ai-worklog.md  condensed log of how the work was done with an AI assistant
   "draw again" option by design.
 - Tagging is keyword based. An unusual headline can end up untagged or in a neighbouring
   topic; the card shows the tags so it is visible.
-- The news route needs a Node runtime, so a static export will not work. Deploying it to
-  Vercel or any Node host is enough; it was tested locally with `npm run build && npm start`.
+- The news route needs a Node runtime, so a static export will not work. The live demo runs
+  on Vercel, where the route is a serverless function; locally it is `npm run build && npm start`.
+- Lenta.ru and RBC are slow from Vercel's US region and sometimes time out there. The page
+  names the sources that did not answer instead of hiding them; from Russia all eight
+  usually answer.
 - No user accounts and no sync between devices, by design for a test task.
