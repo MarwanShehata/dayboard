@@ -12,7 +12,8 @@ Built for the CashFactories test task (option 1, "Личный календар�
 ## Stack
 
 - Next.js 15 (App Router) and React 19, TypeScript in strict mode
-- Tailwind CSS for styling, no UI kit
+- Plain CSS for the page (Tailwind stays for the base layer), no UI kit
+- Self-hosted fonts: Golos Text, PT Serif, JetBrains Mono; icons from better-icons
 - One server route (`/api/news`) that reads public RSS feeds and normalises them
 - Vitest for the scoring and date logic
 - State in `localStorage`, no database, no accounts, no API keys
@@ -61,8 +62,8 @@ internet; everything else works offline.
    with a retry button instead of an empty list. If some sources fail but others answer, the
    tile names the sources that did not respond and shows the rest.
 
-Screenshots of each screen are in `docs/screenshots/`. They were taken on a demo profile,
-not on a real person's data.
+Screenshots of the page, the first run and the news error are in `docs/screenshots/`. They
+were taken on a demo profile, not on a real person's data.
 
 ## Where the data comes from
 
@@ -125,13 +126,21 @@ To reset: "Сбросить веса" (weights only), "Очистить отме
 ## Structure
 
 ```
-src/app/            layout, page, /api/news route
-src/components/     tiles: profile, calendar, habits, horoscope, tarot, dice, news, ranking panel
-src/lib/            state store, ranking, topic tagging, RSS reading, date and zodiac helpers
+src/app/            layout, page, board.css, /api/news route
+src/components/     masthead, profile, calendar, habits, news column, weights, horoscope,
+                    entertainment, first-run form
+src/lib/            state store, board hook, ranking, topic tagging, RSS reading, date,
+                    zodiac, profile validation
 src/lib/__tests__/  unit tests
+public/fonts/       the three self-hosted faces
 docs/screenshots/   screenshots used above
 docs/ai-worklog.md  condensed log of how the work was done with an AI assistant
 ```
+
+The page is set like a paper: a masthead, three columns divided by rules, headlines in
+PT Serif, weights printed as a ledger, one red ink for what matters. The layout is in
+`src/app/board.css`; `src/lib/useBoard.ts` holds the behaviour so the components only
+decide what a section looks like.
 
 ## Known limitations
 

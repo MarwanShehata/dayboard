@@ -14,7 +14,7 @@ import {
 } from "@/lib/ranking";
 import { todayISO } from "@/lib/date";
 import { zodiacFor, type ZodiacSign } from "@/lib/zodiac";
-import { validateBirthDate } from "@/components/ProfileTile";
+import { validateBirthDate } from "@/lib/profile";
 import type { NewsPayload } from "@/lib/types";
 import type { Topic } from "@/lib/topics";
 
@@ -222,7 +222,7 @@ export function useProfileForm(board: Board) {
     return true;
   }, [birthDate, interests, name, board]);
 
-  return { name, setName, birthDate, setBirthDate, interests, toggle, error, submit, open, setError };
+  return { name, setName, birthDate, setBirthDate, interests, setInterests, toggle, error, submit, open, setError };
 }
 
 export type ProfileForm = ReturnType<typeof useProfileForm>;

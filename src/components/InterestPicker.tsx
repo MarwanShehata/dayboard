@@ -8,21 +8,22 @@ type Props = {
   max?: number;
 };
 
+/** Interests are set as stamps: one row of small labels, filled when chosen. */
 export function InterestPicker({ value, onChange, max = 8 }: Props) {
+  const full = value.length >= max;
+
   function toggle(topic: Topic) {
     if (value.includes(topic)) {
       onChange(value.filter((item) => item !== topic));
       return;
     }
-    if (value.length >= max) return;
+    if (full) return;
     onChange([...value, topic]);
   }
 
-  const full = value.length >= max;
-
   return (
     <div>
-      <div className="flex flex-wrap gap-1.5">
+      <div className="ga-chips">
         {TOPIC_IDS.map((topic) => {
           const active = value.includes(topic);
           return (
@@ -31,21 +32,16 @@ export function InterestPicker({ value, onChange, max = 8 }: Props) {
               type="button"
               aria-pressed={active}
               onClick={() => toggle(topic)}
-              className={`press inline-flex items-center rounded-full px-2.5 py-1 text-[11.5px] font-medium ${
-                active
-                  ? "bg-accentSoft text-accent hairline-accent"
-                  : "text-muted hairline-soft hover:bg-paper hover:text-ink"
-              } ${!active && full ? "cursor-not-allowed opacity-40" : ""}`}
+              className={`ga-chip ${active ? "is-on" : ""} ${!active && full ? "is-full" : ""}`}
             >
               {TOPICS[topic].label}
             </button>
           );
         })}
       </div>
-      <p className="mt-2 text-[11px] leading-relaxed text-muted">
-        Выбрано <span className="tabular-nums">{value.length}</span> из{" "}
-        <span className="tabular-nums">{max}</span>. Интересы задают базовый вес темы в подборке
-        новостей.
+      <p className="ga-note">
+        Выбрано <span className="ga-num">{value.length}</span> из <span className="ga-num">{max}</span>. Интересы
+        задают базовый вес темы в подборке новостей.
       </p>
     </div>
   );
