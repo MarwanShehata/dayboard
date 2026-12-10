@@ -23,10 +23,10 @@ export function TarotTile({ draw, date, onDraw }: Props) {
     >
       {card && draw ? (
         <div className="enter flex gap-3">
-          <div className="relative flex h-[104px] w-[68px] shrink-0 items-center justify-center rounded-[10px] bg-accentSoft shadow-[inset_0_0_0_1px_rgba(75,58,209,0.18),0_1px_2px_rgba(26,25,23,0.06)]">
+          <div className="relative flex h-[104px] w-[72px] shrink-0 items-center justify-center rounded-[10px] bg-accentSoft shadow-[inset_0_0_0_1px_rgba(75,58,209,0.18),0_1px_2px_rgba(26,25,23,0.06)]">
             <div className="absolute inset-1.5 rounded-[6px] border border-accent/20" />
             <span
-              className={`w-full break-words px-2.5 text-center text-[9.5px] font-semibold uppercase leading-[1.25] tracking-[0.04em] text-accent ${
+              className={`w-full break-words px-1.5 text-center text-[9px] font-semibold uppercase leading-[1.3] tracking-normal text-accent ${
                 draw.reversed ? "rotate-180" : ""
               }`}
             >
