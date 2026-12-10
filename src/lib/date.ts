@@ -72,6 +72,11 @@ export function formatShortDate(iso: string): string {
   return SHORT.format(parseISODate(iso)).replace(".", "");
 }
 
+/** Intl lower-cases weekday and month names in Russian; a sentence starts with a capital. */
+export function capitalise(text: string): string {
+  return text.charAt(0).toUpperCase() + text.slice(1);
+}
+
 export function formatMonthYear(year: number, month: number): string {
   return MONTH_YEAR.format(new Date(year, month, 1));
 }

@@ -22,6 +22,33 @@ const SIGNALS: { key: keyof Adaptation; label: string; hint: string; max: number
   { key: "recencyWeight", label: "Свежесть", hint: "Максимальная надбавка за свежую публикацию", max: 2 },
 ];
 
+/** The filled part of the track shows where the value sits without a second element. */
+function trackFill(value: number, max: number): string {
+  const percent = Math.round((value / max) * 100);
+  return `linear-gradient(to right, #4b3ad1 0%, #4b3ad1 ${percent}%, #e4dfd5 ${percent}%, #e4dfd5 100%)`;
+}
+
+function StatList({ stats, empty }: { stats: Stat[]; empty: string }) {
+  if (stats.length === 0) return <p className="mt-2 text-[11.5px] leading-relaxed text-muted">{empty}</p>;
+
+  return (
+    <ul className="mt-2 divide-y divide-line/60">
+      {stats.map((stat) => (
+        <li key={stat.key} className="flex items-baseline justify-between gap-2 py-1.5 text-[11.5px]">
+          <span className="min-w-0 truncate">{stat.label}</span>
+          <span className="shrink-0 font-mono text-[11px] tabular-nums text-muted">
+            {stat.likes}/{stat.dislikes}
+            <span className={`ml-2 ${stat.weight >= 0 ? "text-good" : "text-bad"}`}>
+              {stat.weight >= 0 ? "+" : ""}
+              {stat.weight.toFixed(2)}
+            </span>
+          </span>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 export function AdaptationTile({
   adaptation,
   votes,
@@ -40,17 +67,20 @@ export function AdaptationTile({
       title="Как устроена подборка"
       hint="Четыре сигнала, их веса и что изменилось после ваших действий"
       className="lg:col-span-12"
+      tone="flat"
     >
       {change.changed ? (
-        <div className="mb-4 rounded-xl border border-accent/20 bg-accentSoft/60 px-3 py-2.5">
-          <p className="text-xs font-semibold text-accent">
-            Первая десятка пересчитана: {change.up} вверх, {change.down} вниз
+        <div className="mb-4 rounded-panel bg-accentSoft/70 px-3 py-2.5">
+          <p className="text-[12px] font-medium text-accent">
+            Первая десятка пересчитана: <span className="tabular-nums">{change.up}</span> вверх,{" "}
+            <span className="tabular-nums">{change.down}</span> вниз
           </p>
           {change.examples.length > 0 ? (
             <ul className="mt-1 space-y-0.5">
               {change.examples.map((example) => (
-                <li key={example.title} className="truncate text-[11px] text-muted">
-                  «{example.title}»: {example.from} → {example.to}
+                <li key={example.title} className="truncate text-[11px] leading-relaxed text-muted">
+                  «{example.title}»: <span className="tabular-nums">{example.from}</span> →{" "}
+                  <span className="tabular-nums">{example.to}</span>
                 </li>
               ))}
             </ul>
@@ -60,16 +90,18 @@ export function AdaptationTile({
 
       <div className="grid gap-6 lg:grid-cols-3">
         <div>
-          <p className="text-xs leading-relaxed text-muted">
-            Каждая статья получает вес из четырёх сигналов. Ниже видно, сколько даёт каждый,
-            и эти числа можно менять, чтобы посмотреть, как поедет порядок.
+          <p className="text-[11.5px] leading-relaxed text-muted">
+            Каждая статья получает вес из четырёх сигналов. Ниже видно, сколько даёт каждый, и эти
+            числа можно менять, чтобы посмотреть, как поедет порядок.
           </p>
-          <div className="mt-3 space-y-3">
+          <div className="mt-3 space-y-3.5">
             {SIGNALS.map((signal) => (
               <label key={signal.key} className="block">
-                <span className="flex items-baseline justify-between text-xs font-medium">
+                <span className="flex items-baseline justify-between text-[12px] font-medium">
                   {signal.label}
-                  <span className="font-mono text-muted">{adaptation[signal.key].toFixed(1)}</span>
+                  <span className="font-mono text-[11px] font-normal tabular-nums text-muted">
+                    {adaptation[signal.key].toFixed(1)}
+                  </span>
                 </span>
                 <input
                   type="range"
@@ -78,10 +110,11 @@ export function AdaptationTile({
                   step={0.1}
                   value={adaptation[signal.key]}
                   onChange={(event) => onSet({ [signal.key]: Number(event.target.value) })}
-                  className="mt-1 w-full accent-[#4b3ad1]"
+                  className="mt-1"
+                  style={{ backgroundImage: trackFill(adaptation[signal.key], signal.max) }}
                   aria-label={signal.label}
                 />
-                <span className="text-[11px] text-muted">{signal.hint}</span>
+                <span className="text-[11px] leading-relaxed text-muted">{signal.hint}</span>
               </label>
             ))}
           </div>
@@ -90,7 +123,7 @@ export function AdaptationTile({
             <button
               type="button"
               onClick={onResetParams}
-              className="rounded-lg border border-line px-2.5 py-1.5 text-xs font-medium text-muted transition hover:bg-paper hover:text-ink"
+              className="press rounded-control px-2.5 py-1.5 text-[11.5px] font-medium text-muted hairline hover:bg-card hover:text-ink"
             >
               Сбросить веса
             </button>
@@ -98,14 +131,14 @@ export function AdaptationTile({
               type="button"
               onClick={onClearVotes}
               disabled={voteCount === 0}
-              className="rounded-lg border border-line px-2.5 py-1.5 text-xs font-medium text-muted transition hover:bg-paper hover:text-ink disabled:opacity-40"
+              className="press rounded-control px-2.5 py-1.5 text-[11.5px] font-medium text-muted hairline hover:bg-card hover:text-ink disabled:opacity-40"
             >
-              Очистить отметки ({voteCount})
+              Очистить отметки (<span className="tabular-nums">{voteCount}</span>)
             </button>
             <button
               type="button"
               onClick={onResetAll}
-              className="rounded-lg border border-red-200 px-2.5 py-1.5 text-xs font-medium text-red-700 transition hover:bg-red-50"
+              className="press rounded-control px-2.5 py-1.5 text-[11.5px] font-medium text-bad shadow-[inset_0_0_0_1px_rgba(163,49,31,0.25)] hover:bg-badSoft"
             >
               Сбросить всё
             </button>
@@ -113,59 +146,22 @@ export function AdaptationTile({
         </div>
 
         <div>
-          <p className="text-[11px] font-semibold uppercase tracking-[0.1em] text-muted">
-            Ваши отметки по темам
-          </p>
-          {topicStats.length === 0 ? (
-            <p className="mt-2 text-xs text-muted">
-              Пока нет отметок. Нажмите «Интересно» на паре новостей, и здесь появятся веса.
-            </p>
-          ) : (
-            <ul className="mt-2 space-y-1.5">
-              {topicStats.map((stat) => (
-                <li key={stat.key} className="flex items-center justify-between gap-2 text-xs">
-                  <span className="truncate">{stat.label}</span>
-                  <span className="shrink-0 font-mono text-muted">
-                    {stat.likes}/{stat.dislikes}
-                    <span className={`ml-2 ${stat.weight >= 0 ? "text-good" : "text-red-600"}`}>
-                      {stat.weight >= 0 ? "+" : ""}
-                      {stat.weight.toFixed(2)}
-                    </span>
-                  </span>
-                </li>
-              ))}
-            </ul>
-          )}
+          <p className="text-[12px] font-medium text-ink">Ваши отметки по темам</p>
+          <StatList
+            stats={topicStats}
+            empty="Пока нет отметок. Нажмите «Интересно» на паре новостей, и здесь появятся веса."
+          />
 
-          <p className="mt-4 text-[11px] font-semibold uppercase tracking-[0.1em] text-muted">
-            По источникам
-          </p>
-          {sourceStats.length === 0 ? (
-            <p className="mt-2 text-xs text-muted">Отметки по изданиям появятся вместе с первыми оценками.</p>
-          ) : (
-            <ul className="mt-2 space-y-1.5">
-              {sourceStats.map((stat) => (
-                <li key={stat.key} className="flex items-center justify-between gap-2 text-xs">
-                  <span className="truncate">{stat.label}</span>
-                  <span className="shrink-0 font-mono text-muted">
-                    {stat.likes}/{stat.dislikes}
-                    <span className={`ml-2 ${stat.weight >= 0 ? "text-good" : "text-red-600"}`}>
-                      {stat.weight >= 0 ? "+" : ""}
-                      {stat.weight.toFixed(2)}
-                    </span>
-                  </span>
-                </li>
-              ))}
-            </ul>
-          )}
+          <p className="mt-4 text-[12px] font-medium text-ink">По источникам</p>
+          <StatList stats={sourceStats} empty="Отметки по изданиям появятся вместе с первыми оценками." />
         </div>
 
-        <div className="text-xs leading-relaxed text-muted">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.1em]">Правила</p>
-          <ul className="mt-2 space-y-2">
+        <div>
+          <p className="text-[12px] font-medium text-ink">Правила</p>
+          <ul className="mt-2 space-y-2 text-[11.5px] leading-relaxed text-muted">
             <li>
-              Отметки по теме считаются как «интересно минус не интересно», но не больше трёх
-              в каждую сторону. Так одна случайная оценка не переворачивает весь список.
+              Отметки по теме считаются как «интересно минус не интересно», но не больше трёх в
+              каждую сторону. Так одна случайная оценка не переворачивает весь список.
             </li>
             <li>Свежесть падает линейно: полный вес в момент публикации, ноль через двое суток.</li>
             <li>

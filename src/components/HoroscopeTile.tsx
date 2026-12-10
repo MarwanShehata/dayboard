@@ -19,24 +19,25 @@ export function HoroscopeTile({ sign, date }: Props) {
       title="Гороскоп"
       hint={`${sign.name}, ${formatShortDate(date)}`}
       className="lg:col-span-4"
-      action={<span className="text-lg leading-none text-accent">{sign.symbol}</span>}
+      action={<span className="text-[15px] leading-none text-accent">{sign.symbol}</span>}
     >
-      <div className="rounded-xl border border-warmSoft bg-warmSoft/60 px-3 py-2">
-        <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-warm">Установка дня</p>
-        <p className="mt-1 text-sm leading-snug text-ink">{horoscope.affirmation}</p>
+      <div className="rounded-panel bg-warmSoft/70 px-3 py-2.5">
+        <p className="text-[10.5px] font-medium text-warm">Установка дня</p>
+        <p className="mt-1 text-[13px] leading-snug text-ink">{horoscope.affirmation}</p>
       </div>
 
-      <dl className="mt-3 space-y-2">
+      <dl className="mt-3 space-y-2.5">
         {horoscope.areas.map((area) => (
-          <div key={area.key} className="text-sm">
-            <dt className="text-[11px] font-medium uppercase tracking-[0.1em] text-muted">{area.label}</dt>
-            <dd className="leading-snug">{area.text}</dd>
+          <div key={area.key}>
+            <dt className="text-[10.5px] font-medium text-faint">{area.label}</dt>
+            <dd className="mt-0.5 text-[12.5px] leading-snug">{area.text}</dd>
           </div>
         ))}
       </dl>
 
-      <p className="mt-3 text-[11px] text-muted">
-        Развлекательный текст, не прогноз. Счастливое число: {horoscope.luckyNumber}.
+      <p className="mt-3 text-[11px] leading-relaxed text-muted">
+        Развлекательный текст, не прогноз. Счастливое число:{" "}
+        <span className="tabular-nums">{horoscope.luckyNumber}</span>.
       </p>
     </Tile>
   );

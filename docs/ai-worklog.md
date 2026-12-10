@@ -68,6 +68,22 @@ changed afterwards. Nothing here is a quote of the tool's raw output.
   with a plain sentence. Replaced my own profile data in the screenshots with a demo profile
   before adding them to the repository.
 
+**Stage 8. Second pass on the interface.**
+
+- Asked: go through the page again with a published checklist for small interface details
+  (typography, surfaces, motion, icons, hit areas) and fix what it flags.
+- Came back: a list of concrete defects: fifteen pastel tag colours used as decoration,
+  text glyphs standing in for icons, a border plus a shadow on every card, small controls
+  with no focus ring, numbers that shift when they change.
+- Changed: replaced the tag palette with one neutral chip that only turns accent when the
+  topic matches a chosen interest; drew a single SVG icon set; moved depth to layered
+  transparent shadows and kept borders for dividers only; gave every control a visible
+  keyboard focus ring and a larger hit area; set tabular numbers on the weights, streaks,
+  dates and the die; shortened the load animation to one stagger and left the rest of the
+  motion to 150 ms transitions. Also fixed the age wording ("32 года" instead of "32 лет"),
+  the month label capitalising every word, and the feed timeout message, which was printed
+  in English inside a Russian page.
+
 **What was not automated.**
 
 The final submission (repository link, screenshots, this log) is sent by hand. No text was

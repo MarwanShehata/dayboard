@@ -11,7 +11,7 @@ import { DiceTile } from "./DiceTile";
 import { NewsTile } from "./NewsTile";
 import { AdaptationTile } from "./AdaptationTile";
 import { useDayboard } from "@/lib/store";
-import { formatLongDate, formatShortDate, formatWeekday, todayISO } from "@/lib/date";
+import { capitalise, formatLongDate, formatShortDate, formatWeekday, todayISO } from "@/lib/date";
 import { zodiacFor } from "@/lib/zodiac";
 import {
   orderChange,
@@ -49,10 +49,7 @@ function LoadingLayout() {
   return (
     <div className="grid gap-4 lg:grid-cols-12" aria-hidden>
       {SKELETON_BLOCKS.map((classes) => (
-        <div
-          key={classes}
-          className={`animate-pulse rounded-tile border border-line bg-card shadow-tile ${classes}`}
-        />
+        <div key={classes} className={`animate-pulse rounded-tile bg-card/80 shadow-panel ${classes}`} />
       ))}
     </div>
   );
@@ -164,7 +161,7 @@ export function Dashboard() {
 
   if (!hydrated) {
     return (
-      <main className="mx-auto max-w-[1180px] px-4 py-8 lg:px-8">
+      <main className="mx-auto max-w-[1120px] px-4 py-8 sm:px-6 lg:px-8 lg:py-10">
         <LoadingLayout />
       </main>
     );
@@ -174,26 +171,33 @@ export function Dashboard() {
   const hour = new Date().getHours();
 
   return (
-    <main className="mx-auto max-w-[1180px] px-4 py-8 lg:px-8 lg:py-10">
-      <header className="mb-6 flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between">
+    <main className="mx-auto max-w-[1120px] px-4 py-8 sm:px-6 lg:px-8 lg:py-12">
+      <header className="mb-7 flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
         <div>
-          <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-accent">Dayboard</p>
-          <h1 className="mt-1 text-2xl font-semibold leading-tight lg:text-[28px]">
-            {greeting(hour)}
-            {state.profile?.name ? `, ${state.profile.name}` : ""}
-          </h1>
-          <p className="mt-1 text-sm capitalize text-muted">
-            {formatWeekday(today)}, {formatLongDate(today)}
+          <p className="flex items-center gap-1.5 text-[11.5px] font-medium text-muted">
+            <span className="size-1.5 rounded-full bg-accent" aria-hidden />
+            Dayboard
+          </p>
+          {state.profile ? (
+            <h1 className="mt-2 text-[25px] font-semibold leading-[1.15] tracking-[-0.02em] sm:text-[29px]">
+              {greeting(hour)}
+              {state.profile.name ? `, ${state.profile.name}` : ""}
+            </h1>
+          ) : null}
+          <p className={state.profile ? "mt-1.5 text-[12.5px] text-muted" : "mt-2 text-[12.5px] text-muted"}>
+            {capitalise(formatWeekday(today))}, {formatLongDate(today)}
           </p>
         </div>
 
         {state.profile && day !== today ? (
-          <div className="flex items-center gap-2 rounded-xl border border-line bg-card px-3 py-2 text-xs shadow-tile">
-            <span className="text-muted">Вы смотрите {formatShortDate(day)}</span>
+          <div className="flex shrink-0 items-center gap-1 rounded-full bg-card p-1 pl-3 shadow-panel">
+            <span className="text-[11.5px] text-muted">
+              Вы смотрите <span className="tabular-nums">{formatShortDate(day)}</span>
+            </span>
             <button
               type="button"
               onClick={() => setSelectedDate(today)}
-              className="rounded-lg bg-accentSoft px-2 py-1 font-medium text-accent transition hover:opacity-80"
+              className="press rounded-full bg-accentSoft px-2.5 py-1 text-[11.5px] font-medium text-accent hover:bg-accent/10"
             >
               Вернуться к сегодня
             </button>
@@ -204,7 +208,7 @@ export function Dashboard() {
       {!state.profile ? (
         <Onboarding onSave={handleProfileSave} />
       ) : (
-        <div className="grid gap-4 lg:grid-cols-12">
+        <div className="enter-grid grid gap-4 lg:grid-cols-12">
           <ProfileTile profile={state.profile} onSave={handleProfileSave} />
 
           <CalendarTile
@@ -229,6 +233,7 @@ export function Dashboard() {
             loading={loading}
             error={error}
             votes={state.votes}
+            interests={interests}
             now={now}
             onVote={handleVote}
             onRetry={() => void loadNews()}
@@ -257,12 +262,12 @@ export function Dashboard() {
         </div>
       )}
 
-      <footer className="mt-8 flex flex-col gap-1 text-[11px] leading-relaxed text-muted">
+      <footer className="mt-9 border-t border-line/80 pt-4 text-[11px] leading-relaxed text-muted">
         <p>
           Новости приходят из открытых RSS-лент: Лента.ру, ТАСС, РБК, Коммерсантъ, Habr, iXBT, N+1,
           Чемпионат. Гороскоп, карта дня и кубик — развлечение, не прогноз.
         </p>
-        <p>Профиль и история хранятся в localStorage вашего браузера.</p>
+        <p className="mt-1">Профиль и история хранятся в localStorage вашего браузера.</p>
       </footer>
     </main>
   );

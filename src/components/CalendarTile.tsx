@@ -2,7 +2,15 @@
 
 import { useMemo, useState } from "react";
 import { Tile } from "./Tile";
-import { addDays, formatMonthYear, formatShortDate, monthGrid, parseISODate, todayISO } from "@/lib/date";
+import { ChevronLeftIcon, ChevronRightIcon } from "./icons";
+import {
+  capitalise,
+  formatMonthYear,
+  formatShortDate,
+  monthGrid,
+  parseISODate,
+  todayISO,
+} from "@/lib/date";
 import type { Habit } from "@/lib/types";
 
 const WEEKDAYS = ["Пн", "Вт", "Ср", "Чт", "Пт", "Сб", "Вс"];
@@ -36,34 +44,29 @@ export function CalendarTile({ selectedDate, onSelect, habits, done }: Props) {
     setView({ year: next.getFullYear(), month: next.getMonth() });
   }
 
+  const navButton =
+    "press hit-40 flex size-7 items-center justify-center rounded-control text-muted hover:bg-paper hover:text-ink";
+
   return (
     <Tile
       title="Календарь"
       hint={`Выбранный день: ${formatShortDate(selectedDate)}`}
       className="lg:col-span-5"
       action={
-        <div className="flex items-center gap-1">
-          <button
-            type="button"
-            onClick={() => shiftMonth(-1)}
-            aria-label="Предыдущий месяц"
-            className="h-7 w-7 rounded-lg border border-line text-muted transition hover:bg-paper hover:text-ink"
-          >
-            ‹
+        <div className="-mr-1 -mt-1 flex items-center gap-1">
+          <button type="button" onClick={() => shiftMonth(-1)} aria-label="Предыдущий месяц" className={navButton}>
+            <ChevronLeftIcon size={16} />
           </button>
-          <button
-            type="button"
-            onClick={() => shiftMonth(1)}
-            aria-label="Следующий месяц"
-            className="h-7 w-7 rounded-lg border border-line text-muted transition hover:bg-paper hover:text-ink"
-          >
-            ›
+          <button type="button" onClick={() => shiftMonth(1)} aria-label="Следующий месяц" className={navButton}>
+            <ChevronRightIcon size={16} />
           </button>
         </div>
       }
     >
-      <div className="mb-2 flex items-center justify-between">
-        <p className="text-sm font-medium capitalize">{formatMonthYear(view.year, view.month)}</p>
+      <div className="mb-3 flex items-baseline justify-between">
+        <p className="text-[14px] font-medium tracking-[-0.01em]">
+          {capitalise(formatMonthYear(view.year, view.month))}
+        </p>
         <button
           type="button"
           onClick={() => {
@@ -71,21 +74,21 @@ export function CalendarTile({ selectedDate, onSelect, habits, done }: Props) {
             const parsed = parseISODate(today);
             setView({ year: parsed.getFullYear(), month: parsed.getMonth() });
           }}
-          className="rounded-lg border border-line px-2 py-1 text-xs font-medium text-muted transition hover:bg-paper hover:text-ink"
+          className="press rounded-control px-2 py-1 text-[12px] font-medium text-muted hover:bg-paper hover:text-ink"
         >
           Сегодня
         </button>
       </div>
 
-      <div className="grid grid-cols-7 gap-1 text-center text-[11px] text-muted">
+      <div className="grid grid-cols-7 gap-1 text-center text-[11px] text-faint">
         {WEEKDAYS.map((day) => (
           <span key={day}>{day}</span>
         ))}
       </div>
 
-      <div className="mt-1 grid grid-cols-7 gap-1">
+      <div className="mt-1.5 grid grid-cols-7 gap-1">
         {cells.map((iso, index) => {
-          if (!iso) return <span key={`empty-${index}`} className="h-9 rounded-lg" />;
+          if (!iso) return <span key={`empty-${index}`} className="h-10 rounded-control" />;
           const dayNumber = Number(iso.slice(8));
           const isSelected = iso === selectedDate;
           const isToday = iso === today;
@@ -97,21 +100,21 @@ export function CalendarTile({ selectedDate, onSelect, habits, done }: Props) {
               type="button"
               onClick={() => onSelect(iso)}
               aria-pressed={isSelected}
-              className={`relative flex h-9 flex-col items-center justify-center rounded-lg text-sm transition ${
+              className={`press relative flex h-10 flex-col items-center justify-center rounded-control text-[13px] tabular-nums ${
                 isSelected
-                  ? "bg-accent text-white"
+                  ? "bg-accent font-medium text-white"
                   : isFuture
-                    ? "text-muted/60 hover:bg-paper"
+                    ? "text-faint hover:bg-paper"
                     : "text-ink hover:bg-paper"
-              } ${isToday && !isSelected ? "ring-1 ring-inset ring-accent/50" : ""}`}
+              } ${isToday && !isSelected ? "font-semibold text-accent shadow-[inset_0_0_0_1px_rgba(75,58,209,0.35)]" : ""}`}
             >
-              <span className={isToday ? "font-semibold" : ""}>{dayNumber}</span>
+              <span>{dayNumber}</span>
               {marked > 0 ? (
-                <span className="absolute bottom-1 flex gap-0.5">
+                <span className="absolute bottom-1.5 flex gap-0.5">
                   {Array.from({ length: Math.min(marked, 3) }).map((_, dot) => (
                     <span
                       key={dot}
-                      className={`h-1 w-1 rounded-full ${isSelected ? "bg-white/80" : "bg-good"}`}
+                      className={`size-1 rounded-full ${isSelected ? "bg-white/80" : "bg-good"}`}
                     />
                   ))}
                 </span>
@@ -121,9 +124,9 @@ export function CalendarTile({ selectedDate, onSelect, habits, done }: Props) {
         })}
       </div>
 
-      <p className="mt-3 text-xs text-muted">
-        Точка под числом значит, что в этот день отмечена хотя бы одна привычка. Отметки
-        относятся к выбранному дню.
+      <p className="mt-3 text-[11px] leading-relaxed text-muted">
+        Точка под числом значит, что в этот день отмечена хотя бы одна привычка. Отметки относятся
+        к выбранному дню.
       </p>
     </Tile>
   );

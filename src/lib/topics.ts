@@ -5,7 +5,6 @@
 export const TOPICS = {
   tech: {
     label: "Технологии",
-    chip: "bg-indigo-50 text-indigo-700 border-indigo-200",
     keywords: [
       "технолог", "разработ", "программист", "программирован", "программное обесп",
       "софт", "open source", "сервер", "облак", "алгоритм", "код", "приложени",
@@ -13,7 +12,6 @@ export const TOPICS = {
   },
   ai: {
     label: "ИИ",
-    chip: "bg-violet-50 text-violet-700 border-violet-200",
     keywords: [
       "искусственн", "нейросет", "нейронн", "машинн", "gpt", "openai", "chatgpt",
       "llm", "anthropic", "deepmind", "midjourney", "ии", "ai",
@@ -22,7 +20,6 @@ export const TOPICS = {
   },
   science: {
     label: "Наука",
-    chip: "bg-teal-50 text-teal-700 border-teal-200",
     keywords: [
       "учены", "исследован", "наук", "физик", "хими", "биолог", "археолог",
       "эксперимент", "математик", "генетик", "открыти",
@@ -30,7 +27,6 @@ export const TOPICS = {
   },
   space: {
     label: "Космос",
-    chip: "bg-sky-50 text-sky-700 border-sky-200",
     keywords: [
       "космос", "ракет", "спутник", "марс", "луна", "лунн", "nasa", "роскосмос",
       "телескоп", "орбит", "астроном", "spacex", "старлинк",
@@ -38,7 +34,6 @@ export const TOPICS = {
   },
   business: {
     label: "Бизнес",
-    chip: "bg-amber-50 text-amber-800 border-amber-200",
     keywords: [
       "бизнес", "компани", "корпорац", "выручк", "сделк", "стартап", "инвест",
       "ритейл", "ретейл", "маркетплейс", "предпринимател", "производств",
@@ -47,7 +42,6 @@ export const TOPICS = {
   },
   finance: {
     label: "Финансы",
-    chip: "bg-emerald-50 text-emerald-700 border-emerald-200",
     keywords: [
       "финанс", "банк", "рубл", "доллар", "евро", "акци", "биржа", "кредит",
       "инфляц", "налог", "бюджет", "ставк", "ипотек", "курс валют", "биткоин",
@@ -56,7 +50,6 @@ export const TOPICS = {
   },
   politics: {
     label: "Политика",
-    chip: "bg-rose-50 text-rose-700 border-rose-200",
     keywords: [
       "президент", "правительств", "госдум", "путин", "выбор", "закон", "министр",
       "политик", "санкц", "кремл", "парламент", "госсовет", "мвд", "суд",
@@ -65,7 +58,6 @@ export const TOPICS = {
   },
   sport: {
     label: "Спорт",
-    chip: "bg-lime-50 text-lime-700 border-lime-200",
     keywords: [
       "матч", "футбол", "хокке", "теннис", "олимпи", "чемпионат", "тренер",
       "спортсмен", "клуб", "лига", "бокс", "баскетбол", "фигурн",
@@ -73,7 +65,6 @@ export const TOPICS = {
   },
   games: {
     label: "Игры",
-    chip: "bg-fuchsia-50 text-fuchsia-700 border-fuchsia-200",
     keywords: [
       "видеоигр", "игров", "гейм", "steam", "playstation", "xbox", "киберспорт",
       "консол", "игрок", "геймплей",
@@ -81,7 +72,6 @@ export const TOPICS = {
   },
   gadgets: {
     label: "Гаджеты",
-    chip: "bg-cyan-50 text-cyan-700 border-cyan-200",
     keywords: [
       "смартфон", "наушник", "ноутбук", "планшет", "камер", "гаджет",
       "умные часы", "телевизор", "iphone", "android", "процессор", "чип",
@@ -89,7 +79,6 @@ export const TOPICS = {
   },
   health: {
     label: "Здоровье",
-    chip: "bg-red-50 text-red-700 border-red-200",
     keywords: [
       "здоров", "медиц", "врач", "болезн", "вакцин", "лекарств", "вирус",
       "клиник", "онколог", "диагноз", "пациент", "минздрав",
@@ -97,7 +86,6 @@ export const TOPICS = {
   },
   auto: {
     label: "Авто",
-    chip: "bg-slate-100 text-slate-700 border-slate-300",
     keywords: [
       "автомобил", "электромобил", "автопроиз", "двигател", "шин", "бензин",
       "tesla", "дром", "кроссовер", "седана", "гибрид",
@@ -106,7 +94,6 @@ export const TOPICS = {
   },
   climate: {
     label: "Климат",
-    chip: "bg-green-50 text-green-700 border-green-200",
     keywords: [
       "климат", "погод", "эколог", "выброс", "засух", "наводнен", "природ",
       "температур", "тайфун", "землетрясен", "заповедник",
@@ -114,7 +101,6 @@ export const TOPICS = {
   },
   culture: {
     label: "Культура",
-    chip: "bg-orange-50 text-orange-700 border-orange-200",
     keywords: [
       "фильм", "кино", "сериал", "музык", "концерт", "театр", "выставк", "книг",
       "артист", "альбом", "фестивал", "премьер", "актер", "режиссер",
@@ -122,7 +108,6 @@ export const TOPICS = {
   },
   education: {
     label: "Образование",
-    chip: "bg-blue-50 text-blue-700 border-blue-200",
     keywords: [
       "школ", "вуз", "студент", "образован", "экзамен", "егэ", "университет",
       "колледж", "стипенди", "учител", "преподавател",
@@ -130,7 +115,6 @@ export const TOPICS = {
   },
   travel: {
     label: "Путешествия",
-    chip: "bg-yellow-50 text-yellow-800 border-yellow-200",
     keywords: [
       "турист", "путешеств", "авиакомпан", "рейс", "отел", "виза", "курорт",
       "билет", "аэропорт", "круиз",

@@ -32,7 +32,7 @@ export function DiceTile({ rolls, onRoll }: Props) {
       <div className="flex items-center gap-4">
         <div
           key={bump}
-          className="grid h-16 w-16 shrink-0 grid-cols-3 grid-rows-3 gap-1 rounded-xl border border-line bg-paper p-2"
+          className="die-roll grid size-16 shrink-0 grid-cols-3 grid-rows-3 gap-1 rounded-panel bg-paper p-2 shadow-[inset_0_0_0_1px_rgba(26,25,23,0.07)]"
         >
           {Array.from({ length: 9 }).map((_, index) => (
             <span
@@ -44,38 +44,45 @@ export function DiceTile({ rolls, onRoll }: Props) {
           ))}
         </div>
         <div>
-          <p className="text-2xl font-semibold leading-none">
-            {current ? current.value : "—"}
-            <span className="ml-1 text-xs font-normal text-muted">на кубике</span>
+          <p className="flex items-baseline gap-1.5">
+            <span className="text-[22px] font-semibold leading-none tabular-nums">
+              {current ? current.value : "—"}
+            </span>
+            <span className="text-[11.5px] text-muted">на кубике</span>
           </p>
           <button
             type="button"
             onClick={roll}
-            className="mt-2 rounded-xl border border-line px-3 py-1.5 text-sm font-medium transition hover:bg-paper"
+            className="press mt-2.5 rounded-control px-3 py-1.5 text-[12.5px] font-medium hairline hover:bg-paper"
           >
             Бросить
           </button>
         </div>
       </div>
 
-      <div className="mt-3">
-        <p className="text-[11px] font-medium uppercase tracking-[0.1em] text-muted">Последние броски</p>
+      <div className="mt-3 border-t border-line/70 pt-3">
+        <p className="text-[11px] font-medium text-muted">Последние броски</p>
         {rolls.length === 0 ? (
-          <p className="mt-1 text-xs text-muted">История пуста.</p>
+          <p className="mt-1 text-[11.5px] text-faint">История пуста.</p>
         ) : (
-          <div className="mt-1 flex flex-wrap gap-1">
+          <div className="mt-1.5 flex flex-wrap gap-1">
             {rolls.map((roll, index) => (
               <span
                 key={`${roll.rolledAt}-${index}`}
-                className="inline-flex h-6 w-6 items-center justify-center rounded-md border border-line text-xs font-medium"
-                title={new Date(roll.rolledAt).toLocaleTimeString("ru-RU", { hour: "2-digit", minute: "2-digit" })}
+                className="inline-flex size-6 items-center justify-center rounded-[6px] text-[11.5px] font-medium tabular-nums hairline-soft"
+                title={new Date(roll.rolledAt).toLocaleTimeString("ru-RU", {
+                  hour: "2-digit",
+                  minute: "2-digit",
+                })}
               >
                 {roll.value}
               </span>
             ))}
           </div>
         )}
-        <p className="mt-2 text-[11px] text-muted">Храним последние 10 бросков, ограничений на количество нет.</p>
+        <p className="mt-2 text-[11px] leading-relaxed text-muted">
+          Храним последние 10 бросков, ограничений на количество нет.
+        </p>
       </div>
     </Tile>
   );

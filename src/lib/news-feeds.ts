@@ -152,7 +152,12 @@ async function loadFeed(feed: Feed): Promise<{ articles: Article[]; status: Sour
       status: { name: feed.name, url: feed.url, ok: true, count: articles.length },
     };
   } catch (error) {
-    const message = error instanceof Error ? error.message : "неизвестная ошибка";
+    const message =
+      error instanceof Error
+        ? error.name === "TimeoutError" || error.name === "AbortError"
+          ? "источник не ответил вовремя"
+          : error.message
+        : "неизвестная ошибка";
     return {
       articles: [],
       status: { name: feed.name, url: feed.url, ok: false, count: 0, error: message },
